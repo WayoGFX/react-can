@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Canela - Catálogo de Pastelería</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;700;900&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style type="text/tailwindcss">
+        @layer base {
+            :root {
+                --primary-color: #fdfbf8;     /* Blanco Crema (Fondo) */
+                --secondary-color: #9A6A4D;   /* Caramelo Intenso (Marca) */
+                --accent-color: #E1BBAA;      /* Rosa Tostado (Acento) */
+                --text-primary: #432818;      /* Chocolate Amargo (Texto Principal) */
+                --text-secondary: #A98C7A;    /* Marrón Suave (Texto Secundario) */
+                --card-bg: #FFFCFA;           /* Blanco Alabastro (Tarjetas) */
+            }
+            html {
+                scroll-behavior: smooth;
+            }
+        }
+        @layer utilities {
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes jiggle {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2) rotate(-3deg); }
+            75% { transform: scale(1.2) rotate(3deg); }
+        }
+    </style>
+    <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Epilogue', 'sans-serif'],
+            'serif-display': ['Playfair Display', 'serif'],
+          },
+          animation: {
+            fadeIn: 'fadeIn 0.5s ease-in-out',
+            jiggle: 'jiggle 0.6s ease-in-out',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(10px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            jiggle: {
+              '0%, 100%': { transform: 'scale(1)' },
+              '25%': { transform: 'scale(1.2) rotate(-3deg)' },
+              '75%': { transform: 'scale(1.2) rotate(3deg)' },
+            }
+          }
+        }
+      }
+    }
+    </script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.3"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-[var(--primary-color)] text-[var(--text-primary)] antialiased">
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
